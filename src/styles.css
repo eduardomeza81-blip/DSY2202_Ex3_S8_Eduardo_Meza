@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+:root { --brand:#7a769a; }
+body { background:#7a88cf; }
+.navbar-brand { letter-spacing:.5px; }
+.card h5 { margin-bottom:.25rem; }
+.table tfoot th { font-size:1.1rem; }
