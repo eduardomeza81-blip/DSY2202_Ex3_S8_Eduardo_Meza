@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "nombre": "Catann",
+    "descripcion": "Juego clásico de estrategia para 3-4 jugadores.",
+    "precio": 25990,
+    "imagen": "/img/1.jpeg"
+  },
+  {
+    "id": 2,
+    "nombre": "Dixit",
+    "descripcion": "Juego de cartas con ilustraciones creativas.",
+    "precio": 23990,
+    "imagen": "/img/dos.png"
+  },
+  {
+    "id": 3,
+    "nombre": "Codenames",
+    "descripcion": "Juego de palabras por equipos.",
+    "precio": 19990,
+    "imagen": "/img/3.jpeg"
+  }
+]

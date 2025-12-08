@@ -1,4 +1,7 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';        // 👈 agrega esto
 import { Product } from '../models/product';
 
 @Injectable({
@@ -6,35 +9,18 @@ import { Product } from '../models/product';
 })
 export class ProductService {
 
-  private productos: Product[] = [
-    {
-      id: 1,
-      nombre: 'Catann',
-      descripcion: 'Juego clásico de estrategia para 3-4 jugadores.',
-      precio: 25990,
-      imagen: 'img/1.jpeg'
-    },
-    {
-      id: 2,
-      nombre: 'Dixit',
-      descripcion: 'Juego de cartas ilustradas y narración creativa.',
-      precio: 21990,
-      imagen: 'img/dos.png'
-    },
-    {
-      id: 3,
-      nombre: 'Carcassonne',
-      descripcion: 'Construcción de caminos, ciudades y campos.',
-      precio: 18990,
-      imagen: 'img/tres.jpeg'
-    }
-  ];
+  private url = '/data/juego.json';
 
-  getAll(): Product[] {
-    return this.productos;
+  constructor(private http: HttpClient) {}
+
+  getProductos(): Observable<Product[]> {
+    return this.http.get<Product[]>(this.url);
   }
 
-  getById(id: number): Product | undefined {
-    return this.productos.find(p => p.id === id);
+  //  Esto es nuevo para  obtener un producto por id desde el mismo Json
+  getById(id: number): Observable<Product | undefined> {
+    return this.getProductos().pipe(
+      map((productos) => productos.find(p => p.id === id))
+    );
   }
 }

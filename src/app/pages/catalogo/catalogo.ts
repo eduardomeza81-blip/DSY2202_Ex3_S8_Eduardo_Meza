@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+
 import { CarritoService } from '../../services/carrito.service';
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../models/product';
@@ -12,19 +13,25 @@ import { Product } from '../../models/product';
   templateUrl: './catalogo.html',
   styleUrl: './catalogo.css'
 })
-export class CatalogoComponent {
+export class CatalogoComponent implements OnInit {
 
   productos: Product[] = [];
 
   constructor(
-    private carrito: CarritoService,
-    private productService: ProductService
-  ) {
-    this.productos = this.productService.getAll();
+    private productService: ProductService,
+    private carrito: CarritoService
+  ) {}
+
+  ngOnInit(): void {
+    this.productService.getProductos().subscribe(data => {
+      this.productos = data;
+      console.log('Productos cargados desde JSON:', data);
+    });
   }
 
-  agregar(item: Product) {
-    this.carrito.agregarProducto(item);
-    alert(item.nombre + ' agregado al carrito');
+  // Este método es el que pide el HTML con variable
+  agregar(p: Product): void {
+    this.carrito.agregarProducto(p);
+    alert(`${p.nombre} agregado al carrito`);
   }
 }
