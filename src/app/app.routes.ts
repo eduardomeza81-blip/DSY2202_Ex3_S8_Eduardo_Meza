@@ -10,17 +10,19 @@ import { ProductoDetalleComponent } from './pages/producto-detalle/producto-deta
 import { CarritoComponent } from './pages/carrito/carrito';
 import { AdminInventarioComponent } from './pages/admin-inventario/admin-inventario';
 import { AdminOrdenesComponent } from './pages/admin-ordenes/admin-ordenes';
+import { AdminJuegosComponent } from './pages/admin-juegos/admin-juegos';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'registro', component: RegistroComponent },
   { path: 'recuperar', component: RecuperarComponent },
   { path: 'perfil', component: PerfilComponent },
+  { path: '', redirectTo: 'catalogo', pathMatch: 'full' },
   { path: 'catalogo', component: CatalogoComponent },
   { path: 'producto/:id', component: ProductoDetalleComponent },
   { path: 'carrito', component: CarritoComponent },
   { path: 'admin/inventario', component: AdminInventarioComponent },
   { path: 'admin/ordenes', component: AdminOrdenesComponent },
+  { path: 'admin-juegos', component: AdminJuegosComponent },
   { path: '**', redirectTo: '' }
 ];

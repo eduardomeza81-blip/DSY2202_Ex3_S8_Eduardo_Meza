@@ -1,24 +1,33 @@
 <div class="container py-4">
-  <h2 class="mb-4">Catálogo de juegos</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">Catálogo de juegos</h2>
 
+  <a routerLink="/admin-juegos" class="btn btn-warning">
+    Administración
+  </a>
+</div>
   <div class="row">
-    <div class="col-md-4 mb-3" *ngFor="let p of productos">
+    <div class="col-md-4 mb-3" *ngFor="let juego of juegos">
       <div class="card h-100">
-        <img [src]="p.imagen" class="card-img-top" [alt]="p.nombre" />
+        <img [src]="juego.imagen" class="card-img-top" [alt]="juego.nombre" />
 
         <div class="card-body d-flex flex-column">
-          <h5 class="card-title">{{ p.nombre }}</h5>
-          <p class="card-text flex-grow-1">{{ p.descripcion }}</p>
-          <p class="fw-bold mb-2">${{ p.precio }}</p>
+          <h5 class="card-title">{{ juego.nombre }}</h5>
+          <p class="card-text flex-grow-1">{{ juego.descripcion }}</p>
+          <p class="fw-bold mb-2">${{ juego.precio }}</p>
 
           <div class="d-flex gap-2 mt-auto">
-            <button class="btn btn-primary flex-fill" (click)="agregar(p)">
+            <button class="btn btn-primary flex-fill" (click)="agregar(juego)">
               Agregar al carrito
             </button>
+
+            <!-- Mantener comentado hasta tener la ruta detalle -->
+            <!--
             <a class="btn btn-outline-secondary flex-fill"
-               [routerLink]="['/producto', p.id]">
+               [routerLink]="['/juego', juego.id]">
               Ver detalle
             </a>
+            -->
           </div>
         </div>
       </div>
